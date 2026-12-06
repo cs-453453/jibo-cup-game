@@ -1,0 +1,15 @@
+{
+  "name": "@be/cup-game",
+  "version": "1.0.0",
+  "description": "Find the marble under Jibo's shuffled cups.",
+  "main": "index.js",
+  "config": { "standalone": true },
+  "jibo": {
+    "main": "index.html",
+    "type": "asset-pack",
+    "display-name": "cup game",
+    "prompt": "Cup Game"
+  },
+  "engines": { "node": ">=6.0" },
+  "syncDependencies": ["jibo", "@be/be-framework"]
+}
