@@ -32,7 +32,7 @@ This writes `dist/cup-shuffle.zip` with the files at the root of the archive
 (no enclosing folder), which is what BEacon expects:
 
 ```
-manifest.json icon.png README.md package.json index.html index.js game.js
+manifest.json icon.png README.md package.json index.html compat.js game.js index.js
 ```
 
 ## How the shuffle works

@@ -443,9 +443,9 @@
     if (badge) {
       ctx.fillStyle = '#ffffff';
       ctx.beginPath();
-      ctx.arc(x, by - 120, 38, 0, Math.PI * 2);
+      ctx.arc(x, by - 120, 28, 0, Math.PI * 2);
       ctx.fill();
-      text(String(badge), x, by - 118, 48, '#a52714', 'bold');
+      text(String(badge), x, by - 118, 36, '#a52714', 'bold');
     }
   }
 
