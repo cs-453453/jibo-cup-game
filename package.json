@@ -2,6 +2,10 @@
   "name": "@be/cup-shuffle",
   "version": "1.0.0",
   "description": "A cup-and-ball shell game skill for Jibo with easy, medium, and hard modes, plus voice or touch guessing.",
+  "scripts": {
+    "test": "node test/game.test.js && node test/smoke.test.js",
+    "package": "sh scripts/package.sh"
+  },
   "main": "index.js",
   "config": { "standalone": true },
   "jibo": {
