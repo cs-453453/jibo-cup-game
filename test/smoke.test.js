@@ -6,7 +6,11 @@ const path = require('path');
 const vm = require('vm');
 const assert = require('assert');
 
-function makeEnv() {
+const root = path.join(__dirname, '..');
+const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const scripts = (html.match(/<script src="[^"]+"><\/script>/g) || []).map((tag) => tag.split('"')[1]);
+
+function makeEnv(hasNativeFrame = true) {
   const listeners = { canvas: {}, window: {} };
   const ctx = new Proxy({}, {
     get(t, p) { return p in t ? t[p] : function () { return ctx; }; },
@@ -22,7 +26,6 @@ function makeEnv() {
   const win = {
     innerWidth: 1280, innerHeight: 720,
     addEventListener: (type, fn) => { listeners.window[type] = fn; },
-    requestAnimationFrame: (cb) => { raf = cb; },
     closed: false, close() { this.closed = true; }
   };
   const sandbox = {
@@ -31,11 +34,14 @@ function makeEnv() {
     clearTimeout: (id) => { timers = timers.filter((t) => t.id !== id); },
     Promise, Math, console, Object, Number, String, Array
   };
+  if (hasNativeFrame) { win.requestAnimationFrame = (cb) => { raf = cb; }; }
+  win.setTimeout = sandbox.setTimeout;
+  sandbox.Date = { now: () => now };
   win.window = win;
   sandbox.self = win;
   vm.createContext(sandbox);
-  ['game.js', 'index.js'].forEach((f) => {
-    vm.runInContext(fs.readFileSync(path.join(__dirname, '..', f), 'utf8'), sandbox, { filename: f });
+  scripts.forEach((f) => {
+    vm.runInContext(fs.readFileSync(path.join(root, f), 'utf8'), sandbox, { filename: f });
   });
   async function advance(ms) {
     const end = now + ms;
@@ -52,8 +58,8 @@ function makeEnv() {
     tap(x, y) { listeners.canvas.pointerdown({ clientX: x, clientY: y }); listeners.canvas.pointerup({ clientX: x, clientY: y }); } };
 }
 
-async function playMode(modeIndex, seconds, wantWin) {
-  const env = makeEnv();
+async function playMode(modeIndex, seconds, wantWin, hasNativeFrame) {
+  const env = makeEnv(hasNativeFrame);
   await env.advance(100);
   assert.strictEqual(env.app.getState().state, 'menu');
 
@@ -91,7 +97,8 @@ async function playMode(modeIndex, seconds, wantWin) {
 }
 
 (async function () {
-  await playMode(0, 10, true);   console.log('  ok  easy: 10s round, touch pick (win), play again');
+  await playMode(0, 10, true, false);
+  console.log('  ok  easy: launch and play using the animation timer fallback');
   await playMode(1, 20, false);  console.log('  ok  medium: 20s round, touch pick (lose), play again');
   await playMode(2, 30, true);   console.log('  ok  hard: 30s round, touch pick (win), play again');
 
