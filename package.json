@@ -1,14 +1,18 @@
 {
-  "name": "@be/cup-game",
+  "name": "@be/cup-shuffle",
   "version": "1.0.0",
-  "description": "Find the marble under Jibo's shuffled cups.",
+  "description": "A cup-and-ball shell game skill for Jibo with easy, medium, and hard modes, plus voice or touch guessing.",
   "main": "index.js",
   "config": { "standalone": true },
+  "scripts": {
+    "test": "node test/game.test.js && node test/smoke.test.js",
+    "package": "sh scripts/package.sh"
+  },
   "jibo": {
     "main": "index.html",
     "type": "asset-pack",
-    "display-name": "cup game",
-    "prompt": "Cup Game"
+    "display-name": "magic eight ball",
+    "prompt": "Magic Eight Ball"
   },
   "engines": { "node": ">=6.0" },
   "syncDependencies": ["jibo", "@be/be-framework"]

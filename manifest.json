@@ -1,8 +1,8 @@
 {
-  "name": "Cup Game",
+  "name": "Cup Shuffle",
   "version": "1.0.0",
   "supported": "3.2.0",
   "type": "skill",
   "permissions": ["microphone"],
-  "buttonColor": "#FFBE55 #9B5524"
+  "buttonColor": "#FF9F5A #A8480B"
 }
